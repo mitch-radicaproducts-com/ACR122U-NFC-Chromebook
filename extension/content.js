@@ -61,5 +61,10 @@ window.addEventListener('message', (event) => {
     publish(reading);
 });
 
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (!message || message.type !== 'inventory-day:nfc-ping') return;
+    sendResponse({injected: true});
+});
+
 poll();
 setInterval(poll, 400);

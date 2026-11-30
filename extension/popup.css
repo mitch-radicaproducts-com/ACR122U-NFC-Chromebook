@@ -1,0 +1,92 @@
+:root {
+    color-scheme: dark;
+    --bg: #142420;
+    --ink: #f4f7f4;
+    --muted: #b7c4bc;
+    --ok: #5dce8a;
+    --bad: #ff5d5d;
+    --chip: #1d332c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--bg);
+}
+
+body {
+    width: 280px;
+    color: var(--ink);
+    font: 13px/1.35 ui-sans-serif, system-ui, sans-serif;
+}
+
+.logo {
+    display: block;
+    width: 210px;
+    height: auto;
+    margin: 16px auto 10px;
+}
+
+h1 {
+    margin: 0;
+    padding: 0 14px 6px;
+    font-size: 14px;
+    font-weight: 650;
+    text-align: center;
+}
+
+dl {
+    margin: 0;
+    padding: 4px 14px 2px;
+}
+
+dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+}
+
+dt {
+    color: var(--muted);
+}
+
+dd {
+    margin: 0;
+    font-weight: 650;
+}
+
+dd.ok {
+    color: var(--ok);
+}
+
+dd.bad {
+    color: var(--bad);
+}
+
+.read {
+    margin: 8px 10px 4px;
+    padding: 12px;
+    background: var(--chip);
+    border-radius: 10px;
+}
+
+#value {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+}
+
+#version {
+    margin: 0;
+    padding: 8px 14px 12px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
