@@ -81,9 +81,23 @@ test('the extension manifest stays on the Airtable top frame and the loopback st
     ]);
     assert.equal(manifest.content_scripts[0].all_frames, false);
     assert.deepEqual(manifest.content_scripts[0].js, ['content.js']);
+    assert.equal(manifest.action.default_popup, 'popup.html');
+    assert.equal(manifest.action.default_title, 'Inventory Day NFC');
+    for (const size of [16, 32, 48, 128]) {
+        const icon = new URL(`../extension/icons/icon${size}.png`, import.meta.url);
+        assert.equal(fs.existsSync(icon), true, `icon${size}.png`);
+        assert.equal(manifest.icons[String(size)], `icons/icon${size}.png`);
+        assert.equal(manifest.action.default_icon[String(size)], `icons/icon${size}.png`);
+    }
+    const popup = fs.readFileSync(new URL('../extension/popup.html', import.meta.url), 'utf8');
+    assert.match(popup, /id="server"/);
+    assert.match(popup, /id="page"/);
+    assert.match(popup, /id="value"/);
+    assert.equal(popup.includes('content_scripts'), false);
     assert.equal(JSON.stringify(manifest).includes('serial'), false);
     assert.match(content, /inventory-day:nfc-hello/);
     assert.match(content, /inventory-day:nfc-poll/);
+    assert.match(content, /inventory-day:nfc-ping/);
     assert.match(content, /postMessage\(message, '\*'\)/);
     assert.equal(content.includes('17341'), false);
     assert.match(background, /readBridge/);

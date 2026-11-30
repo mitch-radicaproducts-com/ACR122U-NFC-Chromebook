@@ -46,6 +46,8 @@ Linux may ask for your password.
 3. Choose Load unpacked.
 4. Select the `extension` folder inside `ACR122U-NFC-Chromebook-main` in My files.
 
+The toolbar button is the NFC mark. Click it and the panel opens over that button. It shows whether the bridge is connected, whether this page is injected, and the current card read. The panel is the extension popup. It is not added to the Airtable page.
+
 Leave the extension installed. It has permission for `http://127.0.0.1:17341/*` and for the Airtable pages it injects into. It has no serial-port permission. The scale script still owns the serial port.
 
 Loading the unpacked folder is the factory step. `scripts/pack-extension.sh` writes `dist/inventory-day-nfc.zip` when a packed copy is useful. The Chrome Web Store is optional. A later Google admin install can force-install the same extension. The Linux bridge still has to be installed on each Chromebook.

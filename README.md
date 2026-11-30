@@ -51,7 +51,7 @@ Test on an Airtable page. The extension runs on `airtable.com` and `*.airtable.c
 Two pieces run on the counting Chromebook:
 
 1. A Linux bridge in the Chromebook's Linux container talks to the ACR122U over PC/SC and serves `http://127.0.0.1:17341/status`.
-2. The Chrome extension polls that status and hands the reading to the Airtable tab.
+2. The Chrome extension polls that status and hands the reading to the Airtable tab. Its toolbar button opens a panel over the button with the server connection, whether this page is injected, and the current read.
 
 The Airtable interface stays in [airtable-custom-elements](https://github.com/mitch-radicaproducts-com/airtable-custom-elements). This repository does not write Airtable records. The RS232 scale stays on its own userscript in that repository.
 
