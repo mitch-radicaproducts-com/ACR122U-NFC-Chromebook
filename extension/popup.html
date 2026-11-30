@@ -2,28 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Inventory Day NFC</title>
+  <title>ACR122U NFC Reader</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header>
-    <img src="icons/icon32.png" alt="" width="20" height="20">
-    <h1>Inventory Day NFC</h1>
-  </header>
+  <img class="logo" src="logo.png" alt="Radica">
+  <h1>ACR122U NFC Reader</h1>
   <dl>
     <div>
       <dt>Server</dt>
       <dd id="server">Checking</dd>
     </div>
     <div>
-      <dt>This page</dt>
+      <dt>Script</dt>
       <dd id="page">Checking</dd>
     </div>
   </dl>
   <section class="read" aria-live="polite">
-    <p id="value">Checking the reader</p>
-    <p id="meta"></p>
+    <p id="value">None</p>
   </section>
+  <p id="version"></p>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

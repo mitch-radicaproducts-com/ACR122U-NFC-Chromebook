@@ -82,7 +82,9 @@ test('the extension manifest stays on the Airtable top frame and the loopback st
     assert.equal(manifest.content_scripts[0].all_frames, false);
     assert.deepEqual(manifest.content_scripts[0].js, ['content.js']);
     assert.equal(manifest.action.default_popup, 'popup.html');
-    assert.equal(manifest.action.default_title, 'Inventory Day NFC');
+    assert.equal(manifest.name, 'ACR122U NFC Reader');
+    assert.equal(manifest.version, '1.2.0');
+    assert.equal(manifest.action.default_title, 'ACR122U NFC Reader');
     for (const size of [16, 32, 48, 128]) {
         const icon = new URL(`../extension/icons/icon${size}.png`, import.meta.url);
         assert.equal(fs.existsSync(icon), true, `icon${size}.png`);
@@ -93,6 +95,10 @@ test('the extension manifest stays on the Airtable top frame and the loopback st
     assert.match(popup, /id="server"/);
     assert.match(popup, /id="page"/);
     assert.match(popup, /id="value"/);
+    assert.match(popup, /id="version"/);
+    assert.match(popup, /ACR122U NFC Reader/);
+    assert.match(popup, />Script</);
+    assert.equal(fs.existsSync(new URL('../extension/logo.png', import.meta.url)), true);
     assert.equal(popup.includes('content_scripts'), false);
     assert.equal(JSON.stringify(manifest).includes('serial'), false);
     assert.match(content, /inventory-day:nfc-hello/);

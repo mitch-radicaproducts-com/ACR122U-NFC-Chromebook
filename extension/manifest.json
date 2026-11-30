@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Inventory Day NFC",
-  "version": "1.1.0",
-  "description": "Passes ACR122U bin tags from the local reader bridge to the Inventory Day page.",
+  "name": "ACR122U NFC Reader",
+  "version": "1.2.0",
+  "description": "Passes ACR122U bin tags from the local reader bridge to an Airtable page.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -10,7 +10,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Inventory Day NFC",
+    "default_title": "ACR122U NFC Reader",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

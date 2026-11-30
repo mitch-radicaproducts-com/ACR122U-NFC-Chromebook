@@ -3,6 +3,8 @@ import {describeReading} from './popup-view.mjs';
 
 const PING = 'inventory-day:nfc-ping';
 
+document.querySelector('#version').textContent = chrome.runtime.getManifest().version;
+
 async function pageTabId() {
     const requested = new URLSearchParams(location.search).get('tab');
     if (requested) return Number(requested);
@@ -25,12 +27,11 @@ function paint(connected, injected, reading) {
     const view = describeReading(reading);
     const server = document.querySelector('#server');
     const page = document.querySelector('#page');
-    server.textContent = connected ? 'Connected' : 'Not connected';
+    server.textContent = connected ? 'Connected' : 'Disconnected';
     server.className = connected ? 'ok' : 'bad';
-    page.textContent = injected ? 'Injected' : 'Not injected';
+    page.textContent = injected ? 'Injected' : 'Not Injected';
     page.className = injected ? 'ok' : 'bad';
     document.querySelector('#value').textContent = view.primary;
-    document.querySelector('#meta').textContent = view.meta;
 }
 
 async function refresh() {

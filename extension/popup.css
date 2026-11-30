@@ -3,8 +3,8 @@
     --bg: #142420;
     --ink: #f4f7f4;
     --muted: #b7c4bc;
-    --ok: #8fd9a8;
-    --bad: #e7a08c;
+    --ok: #5dce8a;
+    --bad: #ff5d5d;
     --chip: #1d332c;
 }
 
@@ -20,32 +20,28 @@ body {
 
 body {
     width: 280px;
-    background: var(--bg);
     color: var(--ink);
     font: 13px/1.35 ui-sans-serif, system-ui, sans-serif;
 }
 
-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 14px 4px;
-}
-
-header img {
+.logo {
     display: block;
-    border-radius: 5px;
+    width: 210px;
+    height: auto;
+    margin: 16px auto 10px;
 }
 
 h1 {
     margin: 0;
-    font-size: 13px;
+    padding: 0 14px 6px;
+    font-size: 14px;
     font-weight: 650;
+    text-align: center;
 }
 
 dl {
     margin: 0;
-    padding: 6px 14px 4px;
+    padding: 4px 14px 2px;
 }
 
 dl div {
@@ -73,8 +69,8 @@ dd.bad {
 }
 
 .read {
-    margin: 8px 10px 12px;
-    padding: 10px 12px 12px;
+    margin: 8px 10px 4px;
+    padding: 12px;
     background: var(--chip);
     border-radius: 10px;
 }
@@ -87,13 +83,10 @@ dd.bad {
     overflow-wrap: anywhere;
 }
 
-#meta {
-    margin: 6px 0 0;
+#version {
+    margin: 0;
+    padding: 8px 14px 12px;
     color: var(--muted);
-    font-size: 12px;
-    overflow-wrap: anywhere;
-}
-
-#meta:empty {
-    display: none;
+    font-size: 11px;
+    text-align: center;
 }

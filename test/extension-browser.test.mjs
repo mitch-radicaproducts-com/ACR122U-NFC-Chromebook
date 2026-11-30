@@ -249,7 +249,7 @@ test('the toolbar popup reports the server, the page, and the card read', {timeo
             for (const target of list) {
                 if (target.type !== 'service_worker' || !target.url.endsWith('/background.js')) continue;
                 const name = await evaluate(target.webSocketDebuggerUrl, 'chrome.runtime.getManifest().name');
-                if (name === 'Inventory Day NFC') {
+                if (name === 'ACR122U NFC Reader') {
                     worker = target;
                     return true;
                 }
@@ -286,17 +286,21 @@ test('the toolbar popup reports the server, the page, and the card read', {timeo
                     server: document.querySelector('#server')?.textContent || '',
                     page: document.querySelector('#page')?.textContent || '',
                     value: document.querySelector('#value')?.textContent || '',
-                    meta: document.querySelector('#meta')?.textContent || '',
+                    version: document.querySelector('#version')?.textContent || '',
                     x: box.x,
                     y: box.y,
                     width: box.width,
                     height: box.height,
                 };
             })()`);
-            return panel?.server === 'Connected' && panel.page === 'Injected' && panel.value === 'R-0653-B1';
+            return panel?.server === 'Connected' && panel.page === 'Injected' && panel.value === 'R-0653-B1' && panel.version === '1.2.0';
         }, 8000, 'popup tag read');
-        assert.match(panel.meta, /04a1b2/);
-        assert.match(panel.meta, /Card on the reader/);
+        const colors = await evaluate(popup.webSocketDebuggerUrl, `({
+            server: getComputedStyle(document.querySelector('#server')).color,
+            page: getComputedStyle(document.querySelector('#page')).color,
+        })`);
+        assert.equal(colors.server, 'rgb(93, 206, 138)');
+        assert.equal(colors.page, 'rgb(93, 206, 138)');
 
         await cdpCall(popup.webSocketDebuggerUrl, 'Page.enable');
         const shot = await cdpCall(popup.webSocketDebuggerUrl, 'Page.captureScreenshot', {
@@ -314,8 +318,10 @@ test('the toolbar popup reports the server, the page, and the card read', {timeo
                 page: document.querySelector('#page')?.textContent || '',
                 value: document.querySelector('#value')?.textContent || '',
             })`);
-            return panel.server === 'Not connected' && panel.page === 'Injected' && panel.value === 'Bridge is not running';
+            return panel.server === 'Disconnected' && panel.page === 'Injected' && panel.value === 'None';
         }, 8000, 'popup after the bridge stops');
+        const disconnected = await evaluate(popup.webSocketDebuggerUrl, `getComputedStyle(document.querySelector('#server')).color`);
+        assert.equal(disconnected, 'rgb(255, 93, 93)');
     } finally {
         if (chrome) {
             try {

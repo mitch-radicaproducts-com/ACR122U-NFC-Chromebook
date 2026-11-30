@@ -2,7 +2,7 @@
 
 ## Paste this to an agent that is building an Airtable interface
 
-You are adding the factory ACR122U reader to an Airtable interface. The reader already exists. This repository is that reader: the Linux bridge on the Chromebook, and the Chrome extension named **Inventory Day NFC**. Curtail your interface so it speaks the contract below. Leave this repository, the extension, the bridge, the message names, the port, and the JSON fields as they are.
+You are adding the factory ACR122U reader to an Airtable interface. The reader already exists. This repository is that reader: the Linux bridge on the Chromebook, and the Chrome extension named **ACR122U NFC Reader**. Curtail your interface so it speaks the contract below. Leave this repository, the extension, the bridge, the message names, the port, and the JSON fields as they are.
 
 The extension is already installed for every Airtable page. It injects into the top frame of `https://airtable.com/*` and `https://*.airtable.com/*`. It does not look at a base id, a page id, or which interface is open. Your interface shows up inside an iframe on that top window. The iframe cannot see the reader. Chrome cannot open the ACR122U. Web NFC will not reach it.
 
